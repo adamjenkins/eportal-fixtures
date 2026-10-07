@@ -1,0 +1,14 @@
+"category" : [
+    {
+        "id" : "http://id.tincanapi.com/activity/lrp/ [LRP 名称] / [バージョン] ",
+        "definition": {
+            "type": "http://id.tincanapi.com/activitytype/source"
+        }
+    },
+    {
+        "id" : "[参照したプロファイルのバージョン情報<IRI>]",
+        "definition": {
+            "type": "http://adlnet.gov/expapi/activities/profile"
+        }
+    }
+]

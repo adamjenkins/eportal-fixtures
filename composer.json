@@ -1,0 +1,33 @@
+{
+    "name": "adamjenkins/eportal-fixtures",
+    "description": "Test fixtures for a 学習eポータル (相互運用標準モデル Ver. 6.00): spec samples, a mock 校務支援 OneRoster Japan Profile ZIP generator, MEXCBT-shaped xAPI statements and Deep Linking payloads. Derived, not official.",
+    "type": "library",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+        {"name": "Adam Jenkins", "email": "adam@wisecat.net"}
+    ],
+    "require": {
+        "php": ">=8.3",
+        "ext-zip": "*",
+        "ext-mbstring": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0 || ^12.0"
+    },
+    "autoload": {
+        "psr-4": {"EportalFixtures\\": "src/"}
+    },
+    "autoload-dev": {
+        "psr-4": {"EportalFixtures\\Tests\\": "tests/"}
+    },
+    "bin": [
+        "bin/generate-roster.php",
+        "bin/next-year.php",
+        "bin/generate-statements.php",
+        "bin/build-fixtures.php"
+    ],
+    "scripts": {
+        "test": "phpunit",
+        "self-test": "php bin/self-test.php"
+    }
+}

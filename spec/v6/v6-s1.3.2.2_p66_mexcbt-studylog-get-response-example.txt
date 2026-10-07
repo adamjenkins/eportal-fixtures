@@ -1,0 +1,14 @@
+{
+"more":"https://<MEXCBT スタディ・ログ API サーバー ホスト名>/v2/xAPI/statements?since=（省略）",
+"statements": [
+{
+"actor":{（省略）},
+"verb":{（省略）},
+"object":{（省略）},
+     ・
+     ・
+},
+     ・
+     ・
+]
+}

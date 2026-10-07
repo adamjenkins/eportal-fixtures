@@ -1,0 +1,25 @@
+{
+    "iss": "MDAwMDAx",
+    "aud": "https://platform.example.jp",
+    "iat": 1780272000,
+    "exp": 1780272600,
+    "nonce": "fixture-nonce-0001",
+    "https://purl.imsglobal.org/spec/lti/claim/message_type": "LtiDeepLinkingResponse",
+    "https://purl.imsglobal.org/spec/lti/claim/version": "1.3.0",
+    "https://purl.imsglobal.org/spec/lti/claim/deployment_id": "S_B113212345675",
+    "https://purl.imsglobal.org/spec/lti-dl/claim/content_items": [
+        {
+            "type": "ltiResourceLink",
+            "title": "全国学力・学習状況調査 練習 小6 算数",
+            "url": "http://127.0.0.1:8301/ltiDeliveryProvider/DeliveryTool/launch1p3?delivery=http%3A%2F%2Fcbt.mock.local%2Ftao.rdf%23i0001",
+            "lineItem": {
+                "scoreMaximum": 20,
+                "label": "全国学力・学習状況調査 練習 小6 算数"
+            },
+            "custom": {
+                "https://mexcbt.mext.go.jp/lti/metadata": "{\"testReview\":{\"reviewableStatus\":[\"Submitted\",\"Completed\"],\"url\":\"http://127.0.0.1:8301/ltiTestReview/ReviewTool/launch1p3?delivery=http%3A%2F%2Fcbt.mock.local%2Ftao.rdf%23i0001\",\"custom\":{\"custom_show_score\":true,\"custom_show_correct\":true}},\"maxAttempts\":1,\"academicStandardCodes\":[\"8260263111100000\"]}"
+            }
+        }
+    ],
+    "https://purl.imsglobal.org/spec/lti-dl/claim/data": "fixture-data-0001"
+}

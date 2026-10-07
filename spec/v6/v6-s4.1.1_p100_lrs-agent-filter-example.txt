@@ -1,0 +1,6 @@
+agent={“account”:
+    {
+    “name”:”<利用者識別子（UUID）>”,
+    ”homePage”:”<IRI>”
+    }
+}
