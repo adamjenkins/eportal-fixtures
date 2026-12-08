@@ -9,7 +9,9 @@ files:
 > (© ICT CONNECT 21).
 
 File names carry the section (`appxN` = 付録 資料 N, `s…` = section number) and the PDF
-page(s). These files are not covered by this repository's GPL licence.
+page(s). The standard was prepared under contract to 文部科学省 and is published on its 教育データ標準
+page, <https://www.mext.go.jp/a_menu/other/data_00001.htm>. These files are not covered by this
+repository's GPL licence.
 
 | File | Source |
 |---|---|
