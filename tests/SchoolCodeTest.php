@@ -41,7 +41,7 @@ final class SchoolCodeTest extends TestCase {
     }
 
     /**
-     * Spec samples (SPEC-NOTES E-4).
+     * Spec samples (V6 資料5 and 資料9; the 資料5 code has a wrong check digit).
      *
      * @return array<string,array{0:string,1:string,2:int}>
      */

@@ -28,7 +28,7 @@ use EportalFixtures\Uuid\SeededUuid;
  * statements (one interaction per item, result.success/score/response), one `viewed` per item
  * and one `completed` (SCORM-profile style, result.success/score). The actor is
  * `{objectType: Agent, account: {homePage: <portal IRI>, name: <UUID>}}` and nothing else
- * (X-2); `context.extensions["https://mexcbt.mext.go.jp/deliveryId"]` carries the delivery.
+ * (V6 Ⅱ-2.3.1.2, p.85); `context.extensions["https://mexcbt.mext.go.jp/deliveryId"]` carries the delivery.
  * Values are derived, not copied from MEXCBT: "a mock, not MEXCBT".
  *
  * @package    eportal_fixtures

@@ -34,7 +34,7 @@ use ZipArchive;
  *  1. {@see build_model()} creates a plain-array model (board, schools, classes, people) from
  *     the CLI options. {@see Rollover} reads a ZIP back into the same model shape.
  *  2. {@see render()} turns a model into CSV rows per file (new sourcedIds every export,
- *     because sourcedId persistence is optional in the Japan Profile, SPEC OR-14), and
+ *     because sourcedId persistence is optional in the Japan Profile v1.2.1), and
  *     {@see write_zip()} packs them with every CSV at the ZIP root.
  *
  * Model person array keys: uuid, koumu, username, email, family, given, kanafamily, kanagiven,
@@ -46,7 +46,7 @@ use ZipArchive;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class RosterBuilder {
-    /** @var array<string,mixed> CLI defaults (dev-docs/gakushu-e-portal/RELATIONS.md §7.5). */
+    /** @var array<string,mixed> CLI defaults (see README.md, Generators). */
     public const DEFAULTS = [
         'date' => '20260401',
         'schools' => 1,
@@ -63,7 +63,7 @@ final class RosterBuilder {
         'variant' => 'valid',
     ];
 
-    /** @var array<int,string> 学年コード in school order (資料3; SPEC C-1). */
+    /** @var array<int,string> 学年コード in school order (V6 資料3, p.138). */
     public const GRADE_ORDER = [
         'E1', 'E2', 'E3', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'J1', 'J2', 'J3', 'H1', 'H2', 'H3',
     ];

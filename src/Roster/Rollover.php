@@ -24,7 +24,8 @@ use RuntimeException;
  *
  * The rules the next-year roster follows, so importer tests can rely on them:
  *  - every continuing person keeps their userMasterIdentifier (UUID), name, username and 校務 ID;
- *  - every sourcedId is new (persistence is optional, SPEC OR-14), so importers must key on UUID;
+ *  - every sourcedId is new (the Japan Profile v1.2.1 makes sourcedId persistence optional), so
+ *    importers must key on UUID;
  *  - students move up one grade within the school's grade range and keep their class number;
  *    students in the school's last grade graduate and are absent from the new roster;
  *  - the first grade gets a new intake (same class sizes as last year's first grade) with new UUIDs;

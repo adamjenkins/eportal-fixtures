@@ -35,7 +35,8 @@ use InvalidArgumentException;
  * sample `B148210000013` use it as an example value. build() only makes 01-47.
  *
  * The check digit may be omitted where systems prevent typing errors, so a 12-character
- * code is "valid without check digit" (SPEC-NOTES C-3, E-4).
+ * code is "valid without check digit" (文部科学省「学校コードの取り扱いについて」別添1). The V6 sample
+ * deployment id `S_C113210000010` (資料5, V6 p.143) itself has a wrong check digit (2 expected).
  *
  * @package    eportal_fixtures
  * @copyright  2026 Adam Jenkins <adam@wisecat.net>

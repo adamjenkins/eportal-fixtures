@@ -91,7 +91,7 @@ final class RolloverTest extends TestCase {
         foreach (array_filter($old['users.csv'], fn($u) => $u['grades'] === '') as $u) {
             $this->assertArrayHasKey($u['userMasterIdentifier'], $newbyuuid);
         }
-        // All sourcedIds are new (OR-14: importers must key on the UUID).
+        // All sourcedIds are new (sourcedId persistence is optional: importers must key on the UUID).
         $this->assertSame([], array_intersect(array_column($old['users.csv'], 'sourcedId'),
             array_column($new['users.csv'], 'sourcedId')));
         $this->assertSame('2027年度', $new['academicSessions.csv'][0]['title']);

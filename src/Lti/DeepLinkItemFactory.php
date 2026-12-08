@@ -21,9 +21,9 @@ use InvalidArgumentException;
 /**
  * Builds MEXCBT Deep Linking content items and (unsigned) LtiDeepLinkingResponse payloads.
  *
- * The item shape is the one fixed in dev-docs/gakushu-e-portal/RELATIONS.md §7.1, which is an
- * **inference** from the V6 p.53-54 table (no JSON sample of a DL response is public; SPEC V-3,
- * OPEN). `encoding` selects whether the MEXCBT metadata under
+ * The item shape is the one the suite's mock MEXCBT and `mod_mexcbt` use. It is an **inference**
+ * from the V6 p.53-54 table: no JSON sample of a Deep Linking response is published, so the exact
+ * nesting is unconfirmed. `encoding` selects whether the MEXCBT metadata under
  * `custom["https://mexcbt.mext.go.jp/lti/metadata"]` is a JSON object or a JSON-encoded
  * string; `mod_mexcbt` must accept both.
  *

@@ -25,20 +25,23 @@ use InvalidArgumentException;
  * | Variant          | What changes                                                              | Importer should |
  * |------------------|---------------------------------------------------------------------------|-----------------|
  * | valid            | nothing                                                                   | accept          |
- * | kana-hiragana    | every kana column in hiragana (Japan Profile allows it, V6 does not)      | normalise + warn (OR-15) |
- * | kana-halfwidth   | every kana column in half-width katakana                                  | normalise + warn (OR-15) |
+ * | kana-hiragana    | every kana column in hiragana (Japan Profile allows it, V6 p.97 does not) | normalise + warn |
+ * | kana-halfwidth   | every kana column in half-width katakana                                  | normalise + warn |
  * | missing-uuid     | the first student's userMasterIdentifier is empty                         | row error (V6 REQUIRED) |
- * | bad-checkdigit   | every school's 学校コード has a wrong check digit (also in the ZIP name)    | warn, not reject (E-4) |
- * | bool-uppercase   | `True`/`False` in enabledUser, primary, PublicFlg, specialNeeds (V6 print) | accept both cases (E-6) |
+ * | bad-checkdigit   | every school's 学校コード has a wrong check digit (also in the ZIP name)    | warn, not reject (1) |
+ * | bool-uppercase   | `True`/`False` in enabledUser, primary, PublicFlg, specialNeeds (V6 print) | accept both cases (2) |
  * | duplicate-uuid   | the second student gets the first student's userMasterIdentifier          | row error |
  * | delta-manifest   | manifest says `delta` and rows carry status/dateLastModified              | reject (V6 mandates bulk) |
+ *
+ * (1) The V6 sample school code `C113210000010` (資料5) fails the check digit itself.
+ * (2) V6 prints `True`/`False`; the Japan Profile uses lower-case `true`/`false`.
  *
  * @package    eportal_fixtures
  * @copyright  2026 Adam Jenkins <adam@wisecat.net>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class Variants {
-    /** @var array<int,string> All variant names (dev-docs/gakushu-e-portal/RELATIONS.md §7.5). */
+    /** @var array<int,string> All variant names (see README.md, Variants). */
     public const ALL = [
         'valid', 'kana-hiragana', 'kana-halfwidth', 'missing-uuid', 'bad-checkdigit', 'bool-uppercase',
         'duplicate-uuid', 'delta-manifest',

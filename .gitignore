@@ -3,3 +3,8 @@
 /.phpunit.cache/
 /.phpunit.result.cache
 /tmp/
+.DS_Store
+*.swp
+/.idea/
+/.vscode/
+/node_modules/

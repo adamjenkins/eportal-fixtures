@@ -1,9 +1,15 @@
-# spec-samples — fixtures copied from the primary sources
+# spec/v6 — samples copied from the published standard
 
 Every file here is copied from a public primary source; nothing is invented. Source of all
-files: 相互運用標準モデル Ver. 6.00 (ICT CONNECT 21, 2026-03-27),
-`../sources/standard-model-v6/PSE_interoperability_standard_V6p00.pdf`. File names carry the
-section (`appxN` = 付録 資料 N, `s…` = section number) and the PDF page(s).
+files:
+
+> ICT CONNECT 21, 「初等中等教育におけるシステム間連携のための相互運用標準モデル」 **Ver. 6.00**
+> (2026-03-27), 165 pages, PDF:
+> <https://ictconnect21.jp/ict/wp-content/uploads/2026/03/PSE_interoperability_standard_V6p00.pdf>
+> (© ICT CONNECT 21).
+
+File names carry the section (`appxN` = 付録 資料 N, `s…` = section number) and the PDF
+page(s). These files are not covered by this repository's GPL licence.
 
 | File | Source |
 |---|---|
@@ -19,8 +25,7 @@ section (`appxN` = 付録 資料 N, `s…` = section number) and the PDF page(s)
 
 ## How the JSON files were produced (and what that changes)
 
-Extracted with `pdftotext -raw -f 143 -l 160` (→ `../sources/standard-model-v6/appendix-5-9.raw.txt`),
-page-number lines removed, lines that ended inside an open string joined with **no** separator
+Extracted from the PDF above with `pdftotext -raw -f 143 -l 160`, page-number lines removed, lines that ended inside an open string joined with **no** separator
 (PDF line wraps inside URLs and one Japanese title), parsed with Python `json.loads` and
 re-serialised with `indent=2, ensure_ascii=False`. So: key order and every value are as in
 the PDF; whitespace/indentation is not.
@@ -40,12 +45,15 @@ the PDF; whitespace/indentation is not.
   (`"6 年 1 組 MEXCBT 練習用"`, `"大問 2"` vs `"大問１"`); the original PDF glyph spacing cannot be
   confirmed from text extraction — do not string-compare those titles in tests.
 - The deployment_id `S_C113210000010` has an **invalid** MEXT check digit (computed 2, sample
-  has 0; algorithm from `../sources/mext-school-code/…_01.pdf` 別添1別紙, which reproduces
-  MEXT's own worked examples). Validators must not hard-reject on the check digit.
+  has 0; algorithm from 文部科学省「学校コードの取り扱いについて」 (2021-01 revision) 別添1 別紙,
+  published at <https://www.mext.go.jp/b_menu/toukei/mext_01087.html>, which reproduces MEXT's
+  own worked examples). Validators must not hard-reject on the check digit.
 
 ## Not available in public sources
 
 - **No OneRoster CSV sample** exists in Ver. 6.00 or in the public Japan Profile v1.2.1
   (PDF/XLSX) — only column tables. OneRoster fixtures must be generated from the tables
-  (SPEC-NOTES.md §4) and labelled as derived.
+  (this repository's `src/Roster/Csv/Columns.php` and `bin/generate-roster.php`) and labelled as
+  derived. The Japan Profile v1.2.1 is published by 日本1EdTech協会 at
+  <https://www.1edtechjapan.org/orjpp>.
 - **No Deep Linking Response (content_items) JSON sample** — only the table on p.53.

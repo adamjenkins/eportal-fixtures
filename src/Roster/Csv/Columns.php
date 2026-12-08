@@ -19,9 +19,9 @@ namespace EportalFixtures\Roster\Csv;
 /**
  * Exact column order of every OneRoster 1.2 CSV file the generator writes.
  *
- * Base columns: OneRoster 1.2 CSV binding 1.2.1 §3 (INTL-SPEC-NOTES §1.4, which quotes the
- * binding's tables in order). Japan Profile `metadata.jp.*` columns follow, to the right, in
- * the order of the Japan Profile v1.2.1 tables (SPEC-NOTES §4). The binding requires
+ * Base columns: 1EdTech OneRoster 1.2 CSV binding 1.2.1 §3 (the column tables, in order).
+ * Japan Profile `metadata.jp.*` columns follow, to the right, in the order of the OneRoster
+ * Japan Profile v1.2.1 (日本1EdTech協会) column tables. The binding requires
  * extension columns to the right of the base columns.
  *
  * @package    eportal_fixtures
