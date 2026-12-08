@@ -72,4 +72,28 @@ final class FactoriesTest extends TestCase {
         $this->assertArrayHasKey('testReview', $none['custom'][DeepLinkItemFactory::METADATA_KEY]);
         $this->assertNull($none['custom'][DeepLinkItemFactory::METADATA_KEY]['testReview']);
     }
+
+    /**
+     * Test: for_roster gives 10 statements per student of the prebuilt valid roster (10 students).
+     */
+    public function test_for_roster_covers_every_student(): void {
+        $zip = glob(dirname(__DIR__) . '/oneroster/valid/RO_*.zip')[0];
+        $s = (new StatementFactory(1))->for_roster($zip, 'http://cbt.mock.local/tao.rdf#i0001',
+            'https://example.platform.jp');
+        // 10 students × (attempted + 4 × (answered + viewed) + completed); staff get none.
+        $this->assertCount(100, $s);
+        $names = array_unique(array_map(fn(array $st): string => $st['actor']['account']['name'], $s));
+        $this->assertCount(10, $names);
+        $this->assertCount(100, array_unique(array_column($s, 'id')));
+        foreach ($s as $statement) {
+            // The test IRI is derived from the delivery id (#i… → #t…).
+            $this->assertSame('http://cbt.mock.local/tao.rdf#t0001',
+                $statement['context']['contextActivities']['grouping'][0]['id']);
+            $this->assertSame('https://example.platform.jp', $statement['actor']['account']['homePage']);
+        }
+        // Deterministic for a given seed.
+        $again = (new StatementFactory(1))->for_roster($zip, 'http://cbt.mock.local/tao.rdf#i0001',
+            'https://example.platform.jp');
+        $this->assertSame($s, $again);
+    }
 }
